@@ -8,7 +8,7 @@ NEXUS is a research-oriented project exploring how a personal knowledge assistan
 
 ## Motivation
 
-Conventional retrieval-augmented assistants can return outdated information, blur conflicting records, or make unsupported claims sound certain. NEXUS investigates whether temporal context and source provenance can make answers easier to verify, and whether explicit approval gates can make connected actions safer. These are research hypotheses; the project does not claim measured improvement from this overview.
+Conventional retrieval-augmented assistants can return outdated information, blur conflicting records, or make unsupported claims sound certain. NEXUS investigates whether temporal context and source provenance can make answers easier to verify, and whether explicit approval gates can make connected actions safer. These are research hypotheses; the preliminary diagnostics below should not be interpreted as evidence of general performance improvements.
 
 ## Project goals
 
@@ -16,7 +16,7 @@ Conventional retrieval-augmented assistants can return outdated information, blu
 - Retrieve relevant evidence across connected knowledge sources and preserve citation context.
 - Surface uncertainty when evidence is missing, conflicting, or unclear in time.
 - Keep external actions narrowly scoped, permission-aware, and subject to human approval.
-- Evaluate retrieval, temporal reasoning, citation support, and action safety against reproducible baselines.
+- Evaluate retrieval, temporal reasoning, citation support, and action safety against baselines.
 
 ## High-level architecture
 
@@ -41,6 +41,36 @@ flowchart LR
 
 The diagram presents the intended high-level flow: information from connected sources is retrieved with temporal context, answers are grounded in evidence, and external actions pass through an approval boundary.
 
+## Engineering validation
+
+The private prototype has undergone local automated testing and synthetic diagnostic evaluation.
+
+**Automated tests**
+- 16 automated tests passing in the local test suite.
+- Coverage includes temporal and permission-aware retrieval, source versioning, evidence and provenance handling, ingestion idempotency, HTTP routes, audit events, approval gates, and mocked connector interactions.
+
+**Retrieval and temporal diagnostics**
+
+Two small synthetic evaluation sets were used to examine retrieval quality, temporal filtering, citation precision, and answerability.
+
+| Diagnostic | Result |
+|---|---:|
+| Temporal-aware retrieval: Recall@5 | 1.00 |
+| Temporal-aware retrieval: MRR | 1.00 |
+| Temporal-aware retrieval: nDCG@5 | 1.00 |
+| Temporal-aware retrieval: citation precision | 1.00 |
+| Lifecycle benchmark: temporal violation rate | 0% |
+| Lifecycle benchmark: citation precision@5 | 0.875 |
+
+The lifecycle benchmark also compared temporal-filtered BM25 with unfiltered BM25. Both achieved 0.875 Recall@5, while citation precision increased from 0.50 to 0.875 and temporal violation rate decreased from 43.75% to 0% in the evaluated cases.
+
+**API validation**
+- Local health and connector-status endpoints checked.
+- Source ingestion, retrieval, and version-linked evidence citation exercised.
+- Action proposal, approval/rejection workflow, and audit-event persistence exercised.
+
+> **Evaluation limitations:** These are small, self-authored synthetic diagnostics (11 cases in the retrieval evaluation and 8 in the lifecycle benchmark). They are preliminary engineering checks, not independent benchmarks or evidence of real-world generalization. The prototype still needs blinded human-authored evaluation cases and broader validation. The private implementation and evaluation artifacts are not included in this repository.
+
 ## Features under development
 
 The project explores source history, temporal retrieval, provenance-preserving evidence, evidence-grounded answers, uncertainty handling, and approval-gated actions through connected tools. These are areas of ongoing research and development, not claims of complete or production-ready capabilities.
@@ -51,11 +81,11 @@ The project uses Python and explores integrations with the OpenAI API, Notion, a
 
 ## Development status
 
-NEXUS is an experimental research prototype under active development. Implementation and evaluation details are not publicly released.
+NEXUS is an experimental research prototype under active development. Implementation and detailed evaluation artifacts are not publicly released.
 
 ## Security and privacy
 
-The public repository is intentionally limited to this overview and repository hygiene rules. Do not add credentials, private workspace identifiers, personal source content, internal prompts, evaluation materials, logs, or unpublished implementation without a separate review. Approval and authorization are core design requirements for connected actions; this document alone does not implement or guarantee those controls.
+The public repository is intentionally limited to this overview and repository hygiene rules. Do not add credentials, private workspace identifiers, personal source content, internal prompts, evaluation materials, logs, or unpublished implementation without a separate review. Approval and authorization are core design requirements for connected actions; this document alone does not implement or guarantee those controls. The prototype is not intended for deployment on public or untrusted networks.
 
 ## Contributing
 
