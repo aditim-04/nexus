@@ -2,7 +2,7 @@
 
 **A temporal, provenance-aware knowledge assistant with MCP-based tool integrations and hybrid retrieval.**
 
-NEXUS is a research-oriented project exploring how a personal knowledge assistant can answer questions across connected sources while preserving where information came from and when it was true. Its design emphasizes traceable evidence, explicit uncertainty, and human approval before changes are made through connected tools.
+NEXUS is a research-oriented project exploring how a personal knowledge assistant can answer questions across connected sources while preserving where information came from and when it was true. A key design distinction is between when a source was modified and the period when the information it contains was valid in the real world. Its design emphasizes traceable evidence, explicit uncertainty, and human approval before changes are made through connected tools.
 
 > This public repository is a sanitized project overview. It intentionally does not contain the private prototype implementation, prompts, datasets, evaluation outputs, or connector configuration. The software is under active development and is not presented as production-ready.
 
@@ -39,25 +39,23 @@ flowchart LR
     G --> V
 ```
 
-The diagram describes intended system boundaries, not a guarantee that every capability is complete or validated. Provider adapters keep model, storage, and connector concerns separate from the core question and policy flow.
+The diagram presents the intended high-level flow: information from connected sources is retrieved with temporal context, answers are grounded in evidence, and external actions pass through an approval boundary.
 
 ## Features under development
 
-The private prototype includes work toward source version history, temporal filtering, lexical and dense retrieval with hybrid ranking, evidence packets, Notion connectivity, MCP-shaped tools, approval-gated writes, and an optional graph retrieval experiment. A browser workbench and synthetic evaluation scripts also exist in the private project. Their presence does not establish production readiness or research effectiveness; see **Development status** below.
+The project explores source history, temporal retrieval, provenance-preserving evidence, evidence-grounded answers, uncertainty handling, and approval-gated actions through connected tools. These are areas of ongoing research and development, not claims of complete or production-ready capabilities.
 
 ## Technology direction
 
-The prototype is built around Python. Its current design uses SQLite for local persistence, FastAPI for an optional HTTP layer, OpenAI API adapters for optional model capabilities, Notion as an initial connected source, and the Model Context Protocol (MCP) for scoped tool integrations. The intended user interface is a browser-based workbench. This public overview includes no executable application or dependency manifest.
+The project uses Python and explores integrations with the OpenAI API, Notion, and the Model Context Protocol (MCP) for connected knowledge sources and tool interactions. This public overview includes no executable application or dependency manifest.
 
 ## Development status
 
-NEXUS is an experimental prototype. Recent local validation covered unit-level data, policy, temporal, and mocked connector behavior. In that environment, the HTTP route tests and MCP SDK protocol tests could not run because their dependencies were unavailable; no live OpenAI or Notion credentials were configured. Existing synthetic evaluation sets are small and self-authored. Results are diagnostic only and do not demonstrate general performance improvements.
-
-This repository is an informational public project page, not an installable release. There are no setup commands because the implementation and its operational configuration are intentionally excluded.
+NEXUS is an experimental research prototype under active development. Implementation and evaluation details are not publicly released.
 
 ## Security and privacy
 
-The public repository is intentionally limited to this overview and repository hygiene rules. Do not add credentials, private workspace identifiers, personal source content, internal prompts, evaluation fixtures, logs, or unpublished implementation without a separate review. NEXUS's design requires authorization checks for connected actions; this document alone does not implement or guarantee those controls.
+The public repository is intentionally limited to this overview and repository hygiene rules. Do not add credentials, private workspace identifiers, personal source content, internal prompts, evaluation materials, logs, or unpublished implementation without a separate review. Approval and authorization are core design requirements for connected actions; this document alone does not implement or guarantee those controls.
 
 ## Contributing
 
